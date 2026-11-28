@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{Title}{block:TagPage} — #{Tag}{/block:TagPage}{block:SearchPage} — {SearchQuery}{/block:SearchPage}{block:PermalinkPage}{block:PostSummary} — {PostSummary}{/block:PostSummary}{/block:PermalinkPage}</title>
+<meta name="description" content="{MetaDescription}">
+<link rel="icon" href="{Favicon}">
+<link rel="alternate" type="application/rss+xml" href="{RSS}">
+
+<!--
+  POENTE — theme original para Tumblr por kiracodes
+  https://www.tumblr.com/blog/kiracodes
+  Conceito visual inspirado no estudo “opção 34 · poente”.
+  Ícones: Lucide (ISC). Fontes: Google Fonts.
+-->
+
+<meta name="image:Portrait" content="{PortraitURL-128}">
+<meta name="image:Sidebar" content="{HeaderImage}">
+
+<meta name="color:Pink" content="#e0447a">
+<meta name="color:Lime" content="#c6d62c">
+<meta name="color:Background" content="#141016">
+<meta name="color:Panel" content="#0f0c11">
+<meta name="color:Soft Panel" content="#171219">
+<meta name="color:Border" content="#38303e">
+<meta name="color:Text" content="#e8e4ee">
+<meta name="color:Muted" content="#8f879b">
+<meta name="color:Light Background" content="#ece8ef">
+<meta name="color:Light Panel" content="#faf8fb">
+<meta name="color:Light Text" content="#171219">
+
+<meta name="select:Post Width" title="500px" content="500px">
+<meta name="select:Post Width" title="540px" content="540px">
+<meta name="select:Post Width" title="600px" content="600px">
+<meta name="select:Sidebar Side" title="Left" content="left">
+<meta name="select:Sidebar Side" title="Right" content="right">
+<meta name="select:Default Mode" title="Dark" content="dark">
+<meta name="select:Default Mode" title="Light" content="light">
+
+<meta name="if:Show Search" content="1">
+<meta name="if:Show Updates" content="1">
+<meta name="if:Show Tags" content="1">
+<meta name="if:Show Archive" content="1">
+<meta name="if:Show Random" content="1">
+<meta name="if:Show Captions" content="1">
+<meta name="if:Grayscale Sidebar Image" content="1">
+
+<meta name="text:Eyebrow" content="personal archive / online">
+<meta name="text:Subtitle" content="alguma coisa floresce no fim da tarde.">
+<meta name="text:Status" content="online">
+<meta name="text:Updates Title" content="transmission.log">
+<meta name="text:Updates" content="Escreva aqui avisos, projetos atuais ou uma pequena lista de atualizações.">
+<meta name="text:Link 1 Label" content="about">
+<meta name="text:Link 1 URL" content="/about">
+<meta name="text:Link 2 Label" content="navigation">
+<meta name="text:Link 2 URL" content="/navigation">
+<meta name="text:Link 3 Label" content="playlist">
+<meta name="text:Link 3 URL" content="">
+<meta name="text:Footer Text" content="end of transmission">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<style>
+:root{
+  --pink:{color:Pink};--lime:{color:Lime};--bg:{color:Background};
+  --panel:{color:Panel};--soft:{color:Soft Panel};--border:{color:Border};
+  --text:{color:Text};--muted:{color:Muted};--post-width:{select:Post Width};
+  --display:'Archivo Black',sans-serif;--mono:'JetBrains Mono',monospace;
+  --body:'Karla',sans-serif;--shadow:12px 12px 0 var(--lime);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 var(--body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;z-index:100;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:22px 22px}
+a{color:var(--pink);text-decoration:none;transition:.18s ease}a:hover{color:var(--lime)}
+button,input{font:inherit}button{color:inherit}
+img{max-width:100%;height:auto}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+::selection{background:var(--pink);color:#fff}
+
+body.light{--bg:{color:Light Background};--panel:{color:Light Panel};--soft:#f1edf3;--border:#bdb4c2;--text:{color:Light Text};--muted:#6f6675;--shadow:12px 12px 0 var(--pink)}
+
+.topbar{position:fixed;top:0;left:0;right:0;height:42px;z-index:90;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;font:700 9px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.ticker{overflow:hidden;white-space:nowrap;flex:1;color:var(--muted)}.ticker span{display:inline-block;padding-left:100%;animation:signal 22s linear infinite}.ticker b{color:var(--lime)}
+@keyframes signal{to{transform:translateX(-100%)}}
+.top-actions{display:flex;height:100%}.icon-button{width:43px;border:0;border-left:1px solid var(--border);background:transparent;display:grid;place-items:center;cursor:pointer}.icon-button:hover{background:var(--pink);color:#fff}.icon-button svg{width:15px;height:15px}
+
+.shell{width:min(1180px,calc(100% - 72px));margin:0 auto;padding:105px 0 90px;display:grid;grid-template-columns:280px minmax(0,var(--post-width));gap:86px;justify-content:center;align-items:start}
+body.right .shell{grid-template-columns:minmax(0,var(--post-width)) 280px}body.right .sidebar{grid-column:2;grid-row:1}body.right .stream{grid-column:1;grid-row:1}
+
+.sidebar{position:sticky;top:88px}.profile-card{position:relative;background:var(--panel);border:1px solid var(--border);padding:22px 20px 20px;box-shadow:var(--shadow)}
+.edge-tabs{position:absolute;left:-28px;top:42px;display:flex;flex-direction:column;gap:8px}.edge-tabs span{writing-mode:vertical-rl;padding:12px 7px;background:var(--panel);border:1px solid var(--border);font:700 8px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase}.edge-tabs span:first-child{background:var(--pink);border-color:var(--pink);color:#fff}
+body.right .edge-tabs{left:auto;right:-28px}
+.portrait-frame{position:relative;margin:5px 5px 25px}.portrait-frame::before{content:"";position:absolute;inset:-10px 10px 10px -10px;background:var(--lime)}.portrait-frame img{position:relative;display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft);border:1px solid var(--border)}
+body.gray-side .portrait-frame img{filter:grayscale(1) contrast(1.08)}
+.identity{display:flex;align-items:flex-start;gap:12px}.identity h1{display:inline;margin:0;background:var(--text);color:var(--panel);font:22px/1.1 var(--display);text-transform:lowercase;padding:7px 10px}.identity h1::after{content:".";color:var(--pink)}
+.status{margin-left:auto;padding-top:8px;font:700 8px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}.status::before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;margin-right:6px;box-shadow:0 0 0 3px color-mix(in srgb,var(--lime) 20%,transparent)}
+.eyebrow{margin:15px 0 5px;color:var(--pink);font:700 9px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}.description{color:var(--muted);font-size:12px}.description p{margin:.5em 0}
+.nav-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:20px;border-top:1px solid var(--border);border-left:1px solid var(--border)}.nav-grid a,.nav-grid button{min-height:41px;padding:8px;border:0;border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--soft);color:var(--text);display:flex;align-items:center;gap:8px;font:700 9px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.nav-grid a:hover,.nav-grid button:hover{background:var(--pink);color:#fff}.nav-grid svg{width:13px}
+
+.mini-window{display:none;margin-top:18px;border:1px solid var(--border);background:var(--soft)}.mini-window.open{display:block;animation:pop .2s ease-out}@keyframes pop{from{transform:translateY(-5px);opacity:0}}
+.window-title{height:28px;padding:0 9px;background:var(--text);color:var(--panel);display:flex;align-items:center;justify-content:space-between;font:700 8px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}.window-close{border:0;background:transparent;color:inherit;cursor:pointer;font-weight:700}
+.window-body{padding:13px;font-size:11px;color:var(--muted)}.search-form{display:flex}.search-form input{min-width:0;flex:1;background:var(--panel);border:1px solid var(--border);padding:9px;color:var(--text);outline:none}.search-form input:focus{border-color:var(--pink)}.search-form button{width:38px;border:0;background:var(--pink);color:#fff;cursor:pointer}
+
+.page-banner{margin-bottom:30px;border:1px solid var(--border);background:var(--panel)}.page-banner .window-title{background:var(--lime);color:#141016}.page-banner p{margin:0;padding:15px 18px;font:500 10px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.date-marker{display:flex;align-items:center;gap:12px;margin:35px 0 17px;color:var(--muted);font:700 9px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase}.date-marker::after{content:"";height:1px;flex:1;background:var(--border)}.date-marker b{color:var(--pink)}
+
+.post-wrap{position:relative;margin-bottom:55px}.post{background:var(--panel);border:1px solid var(--border);position:relative}.post::after{content:"";position:absolute;z-index:-1;inset:9px -9px -9px 9px;border:1px solid color-mix(in srgb,var(--lime) 70%,var(--border))}
+.post-windowbar{height:34px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 12px;gap:10px;font:500 8px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.window-dots{display:flex;gap:5px}.window-dots i{width:5px;height:5px;background:var(--border);border-radius:50%}.post-id{margin-left:auto}.post-id b{color:var(--pink)}
+.post-body{padding:26px}.post-body.media-first{padding:0}.post-body.media-first .caption{padding:24px 26px}
+.post-title{margin:0 0 18px;color:var(--text);font:26px/1.2 var(--display);text-transform:lowercase}.post-title::after{content:".";color:var(--pink)}
+.post h1,.post h2,.post h3{line-height:1.25}.post p:first-child{margin-top:0}.post p:last-child{margin-bottom:0}.post blockquote{margin:1.5em 0;padding-left:18px;border-left:4px solid var(--lime)}.post pre{overflow:auto;background:var(--soft);border:1px solid var(--border);padding:14px}.post hr{border:0;border-top:1px solid var(--border);margin:25px 0}
+.caption{color:var(--text)}.caption figure{margin:1.25em 0}.caption ul,.caption ol{padding-left:22px}
+.reblog{padding-top:22px;margin-top:22px;border-top:1px solid var(--border)}.reblog:first-child{padding-top:0;margin-top:0;border:0}.reblog-head{display:flex;align-items:center;gap:9px;margin-bottom:12px;font:700 9px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}.reblog-head img{width:25px;height:25px;object-fit:cover}.reblog-head svg{width:11px;color:var(--pink)}.deactivated{opacity:.55;text-decoration:line-through}
+.photo img,.panorama img{display:block;width:100%}.photoset-grid{gap:3px}.video,.video iframe,.video video{width:100%;max-width:100%}.video iframe{display:block}.npf_row{margin-left:0!important;margin-right:0!important}.tmblr-full{margin:1em 0}.tmblr-full img{width:100%;display:block}
+.link-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px;background:var(--lime);color:#141016;font:18px/1.25 var(--display)}.link-card:hover{background:var(--pink);color:#fff}.link-card svg{width:20px;flex:none}
+.quote{font:22px/1.55 var(--mono);color:var(--text)}.quote::before{content:"//";display:block;color:var(--pink);font:700 12px/1 var(--mono);margin-bottom:13px}.quote-source{margin-top:15px;color:var(--muted);font-size:11px;text-align:right}.quote-source::before{content:"— "}
+.chat-line{display:grid;grid-template-columns:minmax(80px,auto) 1fr;border:1px solid var(--border);border-bottom:0}.chat-line:last-child{border-bottom:1px solid var(--border)}.chat-label{padding:9px 12px;background:var(--soft);color:var(--pink);font:700 10px/1.5 var(--mono)}.chat-text{padding:9px 12px}
+.question{background:var(--soft);border:1px solid var(--border)}.asker{display:flex;align-items:center;gap:10px;padding:10px 13px;border-bottom:1px solid var(--border);font:700 9px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em}.asker img{width:28px;height:28px}.ask-text{padding:18px}.answer{margin-top:22px}
+.audio-card{display:grid;grid-template-columns:110px 1fr;min-height:110px;background:var(--soft)}.audio-card img{width:110px;height:110px;object-fit:cover}.audio-meta{padding:18px;display:flex;flex-direction:column;justify-content:center}.audio-meta strong{font:16px/1.3 var(--display)}.audio-meta span{color:var(--muted);font:9px/1.7 var(--mono);text-transform:uppercase}.native-audio{display:none}
+
+.post-foot{border-top:1px solid var(--border);display:flex;align-items:center;min-height:43px;padding-left:14px}.note-count{font:700 8px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.note-count b{color:var(--pink)}.post-controls{display:flex;margin-left:auto;align-self:stretch}.post-controls>a{width:43px;border-left:1px solid var(--border);display:grid;place-items:center;color:var(--muted);position:relative}.post-controls>a:hover{background:var(--pink);color:#fff}.post-controls svg{width:14px}.like-control .like_button{position:absolute;inset:0;display:grid;place-items:center;opacity:0;z-index:2}.like-control.liked{color:#ff3964}.like-control.liked svg{fill:currentColor}
+.tags{padding:13px 10px 0;font:500 9px/1.7 var(--mono)}.tags a{margin-right:12px;color:var(--muted)}.tags a:hover{color:var(--lime)}
+.pinned-flag{position:absolute;left:-19px;top:55px;writing-mode:vertical-rl;background:var(--pink);color:#fff;padding:10px 5px;font:700 7px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+
+.permalink-info{margin-top:30px;border:1px solid var(--border);background:var(--soft);padding:18px;font:10px/1.8 var(--mono);color:var(--muted)}.permalink-info a{color:var(--text)}.post-notes{margin-top:20px}.post-notes ol{list-style:none;padding:0;margin:0}.post-notes li{padding:8px 0;border-bottom:1px solid var(--border);font-size:11px}.post-notes img{width:20px;height:20px;vertical-align:middle;margin-right:8px}
+.pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px}.pagination a,.pagination span{min-width:37px;height:37px;padding:0 10px;border:1px solid var(--border);background:var(--panel);display:grid;place-items:center;font:700 9px/1 var(--mono)}.pagination .current{background:var(--pink);border-color:var(--pink);color:#fff}.pagination a:hover{background:var(--lime);border-color:var(--lime);color:#141016}
+.empty{padding:40px 25px;border:1px solid var(--border);background:var(--panel);text-align:center;font:700 10px/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.credit{position:fixed;right:13px;bottom:12px;z-index:80;background:var(--panel);border:1px solid var(--border);padding:7px 9px;font:700 7px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}.credit a{color:var(--pink)}
+.to-top{position:fixed;right:15px;bottom:48px;width:35px;height:35px;border:1px solid var(--border);background:var(--panel);display:grid;place-items:center;cursor:pointer;z-index:80;opacity:0;pointer-events:none;transform:translateY(5px);transition:.2s}.to-top.visible{opacity:1;pointer-events:auto;transform:none}.to-top:hover{background:var(--lime);color:#141016}.to-top svg{width:14px}
+
+@media(max-width:900px){.shell,.right .shell{width:min(620px,calc(100% - 48px));grid-template-columns:1fr;gap:65px;padding-top:82px}.sidebar,.right .sidebar{position:relative;top:auto;grid-column:1;grid-row:1}.stream,.right .stream{grid-column:1;grid-row:2}.portrait-frame img{aspect-ratio:16/6}.edge-tabs{left:-25px}.right .edge-tabs{left:-25px;right:auto}}
+@media(max-width:560px){.shell,.right .shell{width:calc(100% - 28px)}.topbar{height:38px}.ticker{font-size:7px}.profile-card{padding:17px}.portrait-frame img{aspect-ratio:16/8}.post-body{padding:20px}.post-body.media-first .caption{padding:20px}.post-wrap{margin-bottom:40px}.post-title{font-size:21px}.post-windowbar{padding:0 9px}.post-id{font-size:7px}.chat-line{grid-template-columns:1fr}.audio-card{grid-template-columns:80px 1fr}.audio-card img{width:80px;height:100%}.post-controls>a{width:39px}.credit{position:static;margin:25px auto 12px;width:max-content}.to-top{bottom:15px}.edge-tabs,.pinned-flag{display:none}}
+{CustomCSS}
+</style>
+</head>
+
+<body class="{select:Sidebar Side} {select:Default Mode} {block:ifGrayscaleSidebarImage}gray-side{/block:ifGrayscaleSidebarImage}">
+<header class="topbar">
+  <div class="ticker"><span><b>POENTE_OS</b> · {text:Footer Text} · {Title} · signal stable · {text:Footer Text} ·&nbsp;</span></div>
+  <div class="top-actions">
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Alternar modo claro e escuro" title="modo claro / escuro"><i data-lucide="sun-moon"></i></button>
+    <button class="icon-button" id="menu-toggle" type="button" aria-label="Ir para o menu" title="menu"><i data-lucide="menu"></i></button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="profile-card">
+      <div class="edge-tabs" aria-hidden="true"><span>profile.exe</span><span>34 / poente</span></div>
+      <div class="portrait-frame"><img src="{image:Sidebar}" alt=""></div>
+      <div class="identity"><h1>{Title}</h1><span class="status">{text:Status}</span></div>
+      <div class="eyebrow">{text:Eyebrow}</div>
+      <div class="description">{block:ifSubtitle}{text:Subtitle}{/block:ifSubtitle}{block:ifNotSubtitle}{Description}{/block:ifNotSubtitle}</div>
+      <nav class="nav-grid" aria-label="Navegação principal">
+        <a href="/"><i data-lucide="home"></i> início</a>
+        {block:AskEnabled}<a href="/ask"><i data-lucide="mail"></i> {AskLabel}</a>{/block:AskEnabled}
+        {block:SubmissionsEnabled}<a href="/submit"><i data-lucide="send"></i> enviar</a>{/block:SubmissionsEnabled}
+        {block:ifShowArchive}<a href="/archive"><i data-lucide="clock-3"></i> arquivo</a>{/block:ifShowArchive}
+        {block:ifShowRandom}<a href="/random"><i data-lucide="shuffle"></i> aleatório</a>{/block:ifShowRandom}
+        {block:ifShowSearch}<button type="button" data-window="search-window"><i data-lucide="search"></i> buscar</button>{/block:ifShowSearch}
+        {block:ifShowUpdates}<button type="button" data-window="updates-window"><i data-lucide="bell"></i> updates</button>{/block:ifShowUpdates}
+        {block:ifLink1URL}<a href="{text:Link 1 URL}"><i data-lucide="asterisk"></i> {text:Link 1 Label}</a>{/block:ifLink1URL}
+        {block:ifLink2URL}<a href="{text:Link 2 URL}"><i data-lucide="asterisk"></i> {text:Link 2 Label}</a>{/block:ifLink2URL}
+        {block:ifLink3URL}<a href="{text:Link 3 URL}"><i data-lucide="asterisk"></i> {text:Link 3 Label}</a>{/block:ifLink3URL}
+        {block:HasPages}{block:Pages}<a href="{URL}"><i data-lucide="file"></i> {Label}</a>{/block:Pages}{/block:HasPages}
+      </nav>
+
+      {block:ifShowSearch}<section class="mini-window" id="search-window">
+        <div class="window-title"><span>search.cmd</span><button class="window-close" type="button" aria-label="Fechar">×</button></div>
+        <div class="window-body"><form class="search-form" action="/search" method="get"><label class="sr-only" for="q">Buscar</label><input id="q" name="q" value="{SearchQuery}" placeholder="digite e pressione enter"><button aria-label="Buscar"><i data-lucide="arrow-right"></i></button></form></div>
+      </section>{/block:ifShowSearch}
+      {block:ifShowUpdates}<section class="mini-window" id="updates-window">
+        <div class="window-title"><span>{text:Updates Title}</span><button class="window-close" type="button" aria-label="Fechar">×</button></div>
+        <div class="window-body">{text:Updates}</div>
+      </section>{/block:ifShowUpdates}
+    </div>
+  </aside>
+
+  <main class="stream" id="posts">
+    {block:TagPage}<div class="page-banner"><div class="window-title"><span>tag_query.exe</span><span>×</span></div><p>{TagResultCount} publicações marcadas com <b>#{Tag}</b></p></div>{/block:TagPage}
+    {block:SearchPage}<div class="page-banner"><div class="window-title"><span>search_result.exe</span><span>×</span></div><p>{SearchResultCount} resultados para <b>{SearchQuery}</b></p></div>{/block:SearchPage}
+    {block:NoSearchResults}<div class="empty">nenhum sinal encontrado para “{SearchQuery}”.</div>{/block:NoSearchResults}
+    {block:NoPosts}<div class="empty">este arquivo ainda está vazio.</div>{/block:NoPosts}
+
+    {block:Posts inlineMediaWidth="1280" inlineNestedMediaWidth="1280"}
+      {block:IndexPage}{block:Date}{block:NewDayDate}<div class="date-marker"><b>{DayOfMonthWithZero}</b> {ShortMonth} {Year}</div>{/block:NewDayDate}{/block:Date}{/block:IndexPage}
+      <div class="post-wrap" id="post-{PostID}">
+        <article class="post" data-post-type="{PostType}">
+          {block:PinnedPostLabel}<span class="pinned-flag">{PinnedPostLabel}</span>{/block:PinnedPostLabel}
+          <header class="post-windowbar"><span class="window-dots"><i></i><i></i><i></i></span><span>{PostType}.file</span><span class="post-id">id: <b>{PostID}</b></span></header>
+
+          {block:Text}<div class="post-body">
+            {block:Title}<h2 class="post-title">{Title}</h2>{/block:Title}
+            {block:NotReblog}<div class="caption">{Body}</div>{/block:NotReblog}
+            {block:RebloggedFrom}<div class="reblog-trail">{block:Reblogs}<section class="reblog"><div class="reblog-head">{block:IsActive}<a href="{Permalink}"><img src="{PortraitURL-64}" alt=""> {Username}</a>{/block:IsActive}{block:IsDeactivated}<span class="deactivated"><img src="{PortraitURL-64}" alt=""> {Username}</span>{/block:IsDeactivated}<i data-lucide="repeat-2"></i></div><div class="caption">{Body}</div></section>{/block:Reblogs}</div>{/block:RebloggedFrom}
+          </div>{/block:Text}
+
+          {block:Photo}<div class="post-body media-first"><div class="photo"><a href="#" onclick="Tumblr.Lightbox.init([{width:{PhotoWidth-HighRes},height:{PhotoHeight-HighRes},low_res:'{PhotoURL-500}',high_res:'{PhotoURL-HighRes}'}]);return false"><img src="{PhotoURL-HighRes}" alt="{PhotoAlt}"></a></div>{block:ifShowCaptions}{block:Caption}<div class="caption">{Caption}</div>{/block:Caption}{/block:ifShowCaptions}</div>{/block:Photo}
+          {block:Panorama}<div class="post-body media-first"><div class="panorama">{LinkOpenTag}<img src="{PhotoURL-Panorama}" alt="{PhotoAlt}">{LinkCloseTag}</div>{block:ifShowCaptions}{block:Caption}<div class="caption">{Caption}</div>{/block:Caption}{/block:ifShowCaptions}</div>{/block:Panorama}
+          {block:Photoset}<div class="post-body media-first"><div class="photoset-grid" photoset-layout="{PhotosetLayout}">{block:Photos}<div><img src="{PhotoURL-HighRes}" data-highres="{PhotoURL-HighRes}" data-width="{PhotoWidth-HighRes}" data-height="{PhotoHeight-HighRes}" alt=""></div>{/block:Photos}</div>{block:ifShowCaptions}{block:Caption}<div class="caption">{Caption}</div>{/block:Caption}{/block:ifShowCaptions}</div>{/block:Photoset}
+          {block:Video}<div class="post-body media-first"><div class="video">{VideoEmbed-700}</div>{block:ifShowCaptions}{block:Caption}<div class="caption">{Caption}</div>{/block:Caption}{/block:ifShowCaptions}</div>{/block:Video}
+
+          {block:Link}<div class="post-body"><a class="link-card" href="{URL}" {Target}><span>{Name}</span><i data-lucide="arrow-up-right"></i></a>{block:Description}<div class="caption" style="margin-top:22px">{Description}</div>{/block:Description}</div>{/block:Link}
+          {block:Quote}<div class="post-body"><div class="quote">{Quote}</div>{block:Source}<div class="quote-source">{Source}</div>{/block:Source}</div>{/block:Quote}
+          {block:Chat}<div class="post-body">{block:Title}<h2 class="post-title">{Title}</h2>{/block:Title}<div class="chat">{block:Lines}<div class="chat-line {Alt}">{block:Label}<div class="chat-label">{Label}</div>{/block:Label}<div class="chat-text">{Line}</div></div>{/block:Lines}</div></div>{/block:Chat}
+          {block:Answer}<div class="post-body"><div class="question"><div class="asker"><img src="{AskerPortraitURL-64}" alt=""> {Asker} perguntou:</div><div class="ask-text">{Question}</div></div><div class="answer">{Answer}</div></div>{/block:Answer}
+          {block:Audio}<div class="post-body"><div class="native-audio">{AudioEmbed-640}</div><div class="audio-card">{block:AlbumArt}<img src="{AlbumArtURL}" alt="">{/block:AlbumArt}<div class="audio-meta">{block:TrackName}<strong>{TrackName}</strong>{/block:TrackName}{block:Artist}<span>{Artist}</span>{/block:Artist}{block:Album}<span>{Album}</span>{/block:Album}</div></div>{block:ifShowCaptions}{block:Caption}<div class="caption" style="margin-top:22px">{Caption}</div>{/block:Caption}{/block:ifShowCaptions}</div>{/block:Audio}
+
+          {block:Date}<footer class="post-foot"><a class="note-count" href="{Permalink}"><b>{NoteCount}</b> notes · {TimeAgo}</a><div class="post-controls">{block:ContentSource}<a href="{SourceURL}" title="fonte"><i data-lucide="external-link"></i></a>{/block:ContentSource}<a href="{Permalink}" title="permalink"><i data-lucide="link-2"></i></a><a href="{ReblogURL}" title="reblog"><i data-lucide="repeat-2"></i></a><a class="like-control" title="curtir">{LikeButton size="40"}<i data-lucide="heart"></i></a></div></footer>{/block:Date}
+        </article>
+
+        {block:HasTags}{block:ifShowTags}<div class="tags">{block:Tags}<a href="{TagURL}">#{Tag}</a>{/block:Tags}</div>{/block:ifShowTags}{/block:HasTags}
+        {block:PermalinkPage}{block:Date}<section class="permalink-info"><div>publicado por <a href="{PostAuthorURL}">{PostAuthorName}</a> em {DayOfMonthWithZero}.{MonthNumberWithZero}.{Year} às {24HourWithZero}:{Minutes}</div>{block:RebloggedFrom}<div>via <a href="{ReblogParentURL}">{ReblogParentName}</a> · origem <a href="{ReblogRootURL}">{ReblogRootName}</a></div>{/block:RebloggedFrom}{block:ContentSource}<div>fonte: <a href="{SourceURL}">{SourceTitle}</a></div>{/block:ContentSource}</section>{block:PostNotes}<div class="post-notes">{PostNotes-64}</div>{/block:PostNotes}{/block:Date}{/block:PermalinkPage}
+      </div>
+    {/block:Posts}
+
+    {block:Pagination}<nav class="pagination" aria-label="Paginação">{block:PreviousPage}<a href="{PreviousPage}" aria-label="Anterior"><i data-lucide="arrow-left"></i></a>{/block:PreviousPage}{block:JumpPagination length="5"}{block:CurrentPage}<span class="current">{PageNumber}</span>{/block:CurrentPage}{block:JumpPage}<a href="{URL}">{PageNumber}</a>{/block:JumpPage}{/block:JumpPagination}{block:NextPage}<a href="{NextPage}" aria-label="Próxima"><i data-lucide="arrow-right"></i></a>{/block:NextPage}</nav>{/block:Pagination}
+  </main>
+</div>
+
+<button class="to-top" type="button" aria-label="Voltar ao topo"><i data-lucide="arrow-up"></i></button>
+<div class="credit">theme by <a href="https://www.tumblr.com/blog/kiracodes" target="_blank" rel="noopener">kiracodes</a></div>
+
+<script>
+document.documentElement.classList.remove('no-js');
+(function(){
+  var body=document.body;
+  var stored=localStorage.getItem('poente-mode');
+  if(stored){body.classList.remove('light','dark');body.classList.add(stored)}
+  document.getElementById('theme-toggle').addEventListener('click',function(){
+    var next=body.classList.contains('light')?'dark':'light';
+    body.classList.remove('light','dark');body.classList.add(next);localStorage.setItem('poente-mode',next);
+  });
+  document.getElementById('menu-toggle').addEventListener('click',function(){document.getElementById('sidebar').scrollIntoView({behavior:'smooth'})});
+  document.querySelectorAll('[data-window]').forEach(function(trigger){trigger.addEventListener('click',function(){var target=document.getElementById(trigger.dataset.window);document.querySelectorAll('.mini-window').forEach(function(win){if(win!==target)win.classList.remove('open')});target.classList.toggle('open')})});
+  document.querySelectorAll('.window-close').forEach(function(button){button.addEventListener('click',function(){button.closest('.mini-window').classList.remove('open')})});
+  document.querySelectorAll('.like-control').forEach(function(control){var like=control.querySelector('.like_button');if(like&&like.classList.contains('liked'))control.classList.add('liked');control.addEventListener('click',function(){setTimeout(function(){if(like)control.classList.toggle('liked',like.classList.contains('liked'))},150)})});
+  var topButton=document.querySelector('.to-top');window.addEventListener('scroll',function(){topButton.classList.toggle('visible',window.scrollY>500)},{passive:true});topButton.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  if(window.lucide)lucide.createIcons();
+})();
+</script>
+</body>
+</html>
