@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c8bb6d">
+  <meta name="description" content="A concise installation and customization guide for the One More Time Jcink skin.">
+  <title>One More Time — Jcink Installation Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&amp;family=DM+Sans:opsz,wght@9..40,400..800&amp;family=Fraunces:ital,opsz,wght@0,9..144,600..900;1,9..144,600..900&amp;family=Space+Grotesk:wght@500..700&amp;display=swap" rel="stylesheet">
+  <style>
+
+/* TOKENS */
+:root { --page: #c8bb6d; --surface: #d7edf5; --surface-soft: #c8dfe8; --surface-deep: #b8cfd8; --ink: #111111; --muted: #111111; --line: rgb(17 17 17 / 32%); --accent: #e83f6f; --accent-ink: #7f263e; --accent-soft: #e8b4c3; --light: #e7f5f9; --blue: #8edbff; --yellow: #ffe45e; --yellow-soft: #ded176; --focus: #244fc4; --font-body: "DM Sans", sans-serif; --font-ui: "Space Grotesk", sans-serif; --font-mono: "DM Mono", monospace; --font-serif: "Fraunces", Georgia, serif; --layout-width: 960px; --border-strong: 2px solid var(--ink); --border-default: 1px solid var(--ink); --radius: 12px; --radius-pill: 999px; --shadow-sm: 3px 3px 0 var(--ink); --shadow-md: 5px 5px 0 var(--ink); --shadow-lg: 7px 7px 0 var(--ink); --motion: 150ms ease; }
+
+/* BASE */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 62px; }
+body { min-width: 320px; margin: 0; background: linear-gradient(color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px), var(--yellow-soft); background-size: 28px 28px; color: var(--ink); font: 450 15px/1.7 var(--font-body); text-rendering: optimizeLegibility; }
+button, input { font: inherit; }
+em { font: 550 11px / 1.4 var(--font-mono); }
+button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+a { color: var(--focus); text-decoration-line: underline; text-decoration-style: dashed; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-color: var(--accent-ink); }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--accent-soft); color: var(--ink); }
+.shell { width: min(calc(100% - 40px), var(--layout-width)); margin-inline: auto; }
+.skip-link { position: fixed; z-index: 100; top: 10px; left: 10px; padding: 8px 12px; border: 1px solid var(--ink); border-radius: 6px; background: var(--surface); color: var(--ink); font: 700 11px/1 var(--font-mono); letter-spacing: .06em; text-decoration: none; text-transform: uppercase; transform: translateY(-160%); transition: transform var(--motion); }
+.skip-link:focus { transform: translateY(0); }
+
+/* HEADER */
+.hero { padding: 16px 0 13px; }
+.hero-copy { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.hero h1 { flex: 0 0 auto; margin: 0; font: 900 clamp(28px, 4vw, 34px)/1 var(--font-body); letter-spacing: -.05em; white-space: nowrap; }
+.hero-lead { max-width: 510px; margin: 0; color: var(--muted); font: 500 11px/1.45 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; }
+
+/* NAVIGATION */
+.quick-nav { position: sticky; z-index: 20; top: 10px; margin-top: 12px; }
+.quick-nav__inner { display: flex; justify-content: space-between; gap: 5px; padding: 6px 26px; overflow-x: auto; border: var(--border-strong); border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-sm); scrollbar-width: none; }
+.quick-nav__inner::-webkit-scrollbar { display: none; }
+.quick-nav a { flex: 0 0 auto; padding: 8px 11px; border: 1px solid transparent; border-radius: var(--radius-pill); color: rgb(17 17 17 / 62%); font: 550 11px/1 var(--font-mono); letter-spacing: .04em; text-decoration: none; text-transform: uppercase; transition: color var(--motion), border-color var(--motion), background var(--motion); }
+.quick-nav a:hover { border-color: transparent; background: transparent; color: var(--ink); }
+.quick-nav a[aria-current="page"] { border-color: transparent transparent var(--accent); border-bottom-width: 2px; border-radius: 0; background: transparent; color: var(--ink); }
+
+/* GUIDE */
+.guide-layout { padding: 24px 0 64px; }
+.guide { overflow: hidden; border: var(--border-strong); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-lg); }
+.guide-section { scroll-margin-top: 68px; }
+.guide-section[hidden] { display: none; }
+.section-head { padding: 24px 36px; border-bottom: var(--border-strong); background: var(--blue); }
+.section-title h2 { margin: 0; font: 650 clamp(25px, 4vw, 31px)/1.08 var(--font-ui); letter-spacing: -.045em; }
+.section-body { padding: 28px 36px 42px; }
+.section-intro { max-width: 720px; margin: 0 0 24px; color: var(--ink); line-height: 1.58; }
+.section-body h3 { margin: 30px 0 10px; font: 650 19px/1.2 var(--font-ui); letter-spacing: -.025em; }
+.section-body h3:first-child { margin-top: 0; }
+.section-body p { margin: 0 0 15px; }
+.section-body ul, .section-body ol { margin: 12px 0 18px; }
+.section-body li { margin: 6px 0; padding-left: 2px; }
+.section-body li::marker { color: var(--accent); }
+b { color: var(--accent); }
+
+/* CONTENT */
+.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 20px 0; }
+.info-card { min-width: 0; padding: 18px; border: var(--border-strong); border-radius: var(--radius); background: var(--yellow); box-shadow: var(--shadow-sm); }
+.info-card:nth-child(3n + 2) { background: var(--blue); }
+.info-card:nth-child(3n) { background: var(--accent-soft); }
+.info-card h3 { margin: 0 0 6px; font-size: 16px; }
+.info-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+#credits .info-card:last-child { grid-column: 1 / -1; }
+.install-steps { display: grid; gap: 12px; margin: 16px 0 22px; }
+.install-step { display: block; padding: 27px; border: var(--border-strong); border-radius: var(--radius); background: var(--light); box-shadow: var(--shadow-sm); }
+.install-step h3 { margin: 0 0 5px; font-size: 17px; }
+.install-step p { margin: 0; color: var(--muted); }
+.path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; color: var(--muted); font: 550 11px/1.4 var(--font-mono); margin-bottom: 9px;}
+.path span, mark { padding: 4px 7px; border: var(--border-default); border-radius: 6px; background: var(--yellow); color: var(--ink); font: 550 11px/1.4 var(--font-mono); }
+mark { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.callout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; margin: 20px 0 25px; padding: 15px 17px; border: var(--border-strong); border-radius: var(--radius); background: var(--yellow); box-shadow: var(--shadow-sm); }
+.callout--pink { background: var(--accent-soft); }
+.callout--blue { background: var(--blue); }
+.callout__mark { color: var(--ink); font: 700 12px/1.5 var(--font-mono); }
+.callout p { margin: 0; }
+.callout strong { font-weight: 700; }
+.section-body .package-label { margin: 0 0 12px; font: 450 15px/1.2 var(--font-body); }
+.config-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+.config-item { padding: 17px; border: var(--border-strong); border-radius: var(--radius); background: var(--accent-soft); box-shadow: var(--shadow-sm); }
+.config-item--wide { grid-column: 1 / -1; }
+.config-item:nth-child(4n + 2) { background: var(--blue); }
+.config-item:nth-child(4n + 3) { background: var(--accent-soft); }
+.config-item:nth-child(4n) { background: var(--yellow-soft); }
+.config-item strong { display: block; margin-bottom: 5px; font: 650 15px/1.25 var(--font-ui); }
+.config-item p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+/* CODE */
+.code-block { margin: 16px 6px 29px 0; overflow: hidden; border: var(--border-strong); border-radius: 17px; background: var(--surface); box-shadow: 4px 4px 0 var(--ink); }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px 9px 20px; border-bottom: var(--border-strong); background: var(--blue); }
+.code-head span { color: var(--muted); font: 800 11px/1.25 var(--font-body); letter-spacing: .05em; text-transform: uppercase; }
+.copy-button { min-height: 0; padding: 2px 0; border: 0; border-radius: 0; appearance: none; background: transparent; box-shadow: none; color: var(--ink); font: 500 10px/1 var(--font-mono); letter-spacing: .14em; text-decoration-line: underline; text-decoration-style: dashed; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .22em; text-transform: uppercase; cursor: pointer; transition: color var(--motion), text-decoration-color var(--motion); }
+.copy-button:hover { background: transparent; box-shadow: none; color: var(--accent-ink); text-decoration-color: var(--accent-ink); transform: none; }
+.copy-button.is-copied { border: 0; background: transparent; color: var(--accent-ink); }
+pre { max-width: 100%; margin: 0; padding: 17px; overflow: auto; background: var(--light); color: var(--ink); font: 500 11.5px/1.65 var(--font-mono); tab-size: 2; white-space: pre; }
+code { font-family: var(--font-mono); }
+
+/* STATUS */
+.copy-status { position: fixed; z-index: 60; right: 16px; bottom: 16px; max-width: min(320px, calc(100% - 32px)); padding: 10px 13px; border: var(--border-strong); border-radius: var(--radius-pill); background: var(--blue); box-shadow: var(--shadow-sm); color: var(--ink); font: 650 11px/1.3 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity var(--motion), transform var(--motion); }
+.copy-status.is-visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .shell { width: min(calc(100% - 24px), var(--layout-width)); }
+  .hero { padding: 14px 0 12px; }
+  .hero-copy { display: block; }
+  .hero h1 { font-size: 29px; }
+  .hero-lead { margin-top: 4px; font-size: 12px; }
+  .quick-nav__inner { justify-content: flex-start; gap: 5px; padding: 6px; }
+  .guide-layout { padding-top: 16px; }
+  .guide { border-radius: 16px; }
+  .section-head { padding: 20px; }
+  .section-body { padding: 22px 20px 32px; }
+  .section-title h2 { font-size: 25px; }
+  .section-intro { font-size: 15px; }
+  .card-grid, .config-list { grid-template-columns: 1fr; }
+  .callout { grid-template-columns: 1fr; gap: 5px; }
+  pre { padding: 14px; font-size: 11px; }
+}
+@media (max-width: 430px) {
+  .section-head { padding-inline: 16px; }
+  .section-body { padding-inline: 16px; }
+}
+
+/* MOTION */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to the guide</a>
+
+  <nav class="quick-nav shell" aria-label="Guide sections">
+    <div class="quick-nav__inner">
+      <a href="#start" aria-current="page">start</a>
+      <a href="#install">install</a>
+      <a href="#setup">setup</a>
+      <a href="#forum-locations">forum locations</a>
+      <a href="#customize">customize</a>
+      <a href="#guidebook">guidebook</a>
+      <a href="#credits">credits</a>
+    </div>
+  </nav>
+
+  <main class="guide-layout shell" id="content">
+    <article class="guide">
+      <section class="guide-section" id="start">
+        <header class="section-head">
+          <div class="section-title"><h2>Start here</h2></div>
+        </header>
+        <div class="section-body">
+          <p class="section-intro">This guide covers the installation and essential customization of the <strong>One More Time</strong> skin.</p>
+          <ul>
+            <li>Read the <a href="https://kiracodes.tumblr.com/policies" target="_blank" rel="noopener noreferrer"><strong>Kira Codes policies</strong></a> before installing or editing the skin. Keep all visible credits intact.</li>
+            <li>Need help? Join the <a href="https://discord.gg/vambM9NU" target="_blank" rel="noopener noreferrer"><strong>Kira Codes Discord server</strong></a> for installation, customization or troubleshooting support.</li>
+            <li>You can view all the base templates included with this skin on <a href="https://onemoretimek.jcink.net/index.php" target="_blank" rel="noopener noreferrer"><strong>the skin's preview forum.</strong></a></li>
+          </ul>
+          <p class="package-label">Package contents:</p>
+          <div class="card-grid">
+            <article class="info-card"><h3>Skin XML</h3><p>The complete skin file, including the Style Sheet, Board Wrapper and customized HTML Templates.</p></article>
+            <article class="info-card"><h3>Profile Fields</h3><p>The exported Custom Profile Fields set.</p></article>
+            <article class="info-card"><h3>This Guide</h3><p>Installation, required settings, customization and Guidebook instructions in one place.</p></article>
+            <article class="info-card"><h3>Guidebook</h3><p>A TXT file containing the complete webpage code for Jcink's Webpage Maker.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section" id="install" hidden>
+        <header class="section-head">
+          <div class="section-title"><h2>Install the files</h2></div>
+        </header>
+        <div class="section-body">
+          <p class="section-intro">First, you need to install the skin and the profile fields. In the ACP, follow these steps:</p>
+          <div class="install-steps">
+            <article class="install-step">
+              <div><h3>Import the skin XML</h3>
+                <div class="path"><span>Skins & Templates</span> <em>→</em> <span>Manage Skin Sets</span></div>
+                <p>Under <strong>“OR Choose a skin XML file to one-click install a new skin”</strong>, select the supplied XML file.</p></div>
+            </article>
+            <article class="install-step">
+              <div><h3>Import the profile fields</h3>
+                <div class="path"><span>Users and Groups</span> <em>→</em> <span>Custom Profile Fields</span> <em>→</em> <span>Import Custom Profile Set</span></div>
+              <p>And select the supplied Profile Fields file.</p>
+              </div>
+            </article>
+          </div>
+      </section>
+
+      <section class="guide-section" id="setup" hidden>
+        <header class="section-head">
+          <div class="section-title"><h2>Important settings</h2></div>
+        </header>
+        <div class="section-body">
+          <h3>Enable HTML</h3>
+          <p><b>Important:</b> Without these settings enabled, the templates will not display in profiles or posts.</p>
+          <div class="install-steps">
+            <article class="install-step">
+              <div><h3>Profile-field setting</h3><p>Open <mark>System Settings</mark> <em>→</em> <mark>User Profiles</mark> and set <strong>Allow HTML in Custom Profile Fields?</strong> to <b>YES</b>.</p></div>
+            </article>
+            <article class="install-step">
+              <div><h3>Forum Control</h3><p>Open <mark>Forum Control</mark> <em>→</em> <mark>Manage Forums</mark> <em>→</em> <strong>[chosen forum]</strong> <em>→</em> <mark>Settings</mark> and set <strong>Allow use of the [doHTML] tag?</strong> to <b>YES</b>.</p></div>
+            </article>
+            <article class="install-step">
+              <div><h3>User group permission</h3><p>Open <mark>Users and Groups</mark> <em>→</em> <mark>Manage User Groups</mark> <em>→</em> <mark>Edit Group</mark> <em>→</em> <mark>Posting Permissions</mark> and set <strong>Can use [doHTML] tag &amp; HTML in Custom Profile Fields?</strong> to <b>YES</b>.</p></div>
+            </article>
+          </div>
+          <h3>Enable board-wide group prefixes</h3>
+          <div class="install-steps">
+            <article class="install-step">
+              <div><p>Open <mark>System Settings</mark> <em>→</em> <mark>General Configuration</mark>. Under <strong>Global Settings</strong>, set <mark>Enable user group prefix/suffixes “board-wide” where available?</mark> to <b>YES</b>.</p></div>
+            </article>
+          </div>
+          <p>This allows group colors to appear on forum cards, topics, posts and profiles.</p>
+          <h3>Recent Posts</h3>
+          <div class="install-steps">
+            <article class="install-step">
+              <div><p>Open <mark>System Settings</mark> <em>→</em> <mark>Topics, Posts & Polls</mark> and set <strong>Number of topics to show in 'Recent Topic Activity' display?</strong> to <b>10</b>.</p></div>
+            </article>
+          </div>
+          <p>This allows the Recent Posts list to display correctly in the board statistics.</p>
+          <h3>Configure each group</h3>
+          <p>Edit each group and use the prefix and suffix below.</p>
+          <div class="code-block">
+            <div class="code-head"><span>group prefix and suffix</span><button class="copy-button" type="button" data-copy="code-group-format">Copy</button></div>
+            <pre><code id="code-group-format">Prefix: &lt;span class="groupname g-ID"&gt;
+Suffix: &lt;/span&gt;</code></pre>
+          </div>
+          <p>Replace ID with the group's numeric ID and repeat the format for every group that may appear in online-user lists.</p>
+          <h3>Choose the faceclaim field</h3>
+          <p>The member card sends the faceclaim value to the Guidebook through this attribute:</p>
+          <div class="code-block">
+            <div class="code-head"><span>member list row</span><button class="copy-button" type="button" data-copy="code-faceclaim-field">Copy</button></div>
+            <pre><code id="code-faceclaim-field">data-faceclaim="&lt;!-- |field_13| --&gt;"</code></pre>
+          </div>
+          <p>If you are not using the supplied profile fields, replace <mark>field_13</mark> with the field used by your board.</p>
+          <h3>Configure the main-profile tracker</h3>
+          <p>In the <strong>Main Profile</strong> template, find the tracker configuration and replace the example values with your category and archive data.</p>
+          <div class="code-block">
+            <div class="code-head"><span>main profile · tracker</span><button class="copy-button" type="button" data-copy="code-tracker">Copy</button></div>
+            <pre><code id="code-tracker">
+   includeCategoryIds: ['1', '2', '3', '4', '5', '6', '7'],
+   ignoreForumIds: [],
+   ignoreForumNames: ['Trash Can'],
+   ignoreCategoryIds: [],
+   archiveForumIds: [],
+   archiveForumNames: ['archive'],</code></pre>
+          </div>
+          <p><b>includeCategoryIds</b> contains the <strong>playable</strong> categories. Add the IDs of the categories that contain your playable forums. For the other options, you can enter either the forum/category IDs or their names to have them <strong>ignored</strong> or treated as <strong>archives.</strong></p>
+          <h3>Disable Mobile Mode</h3>
+          <div class="install-steps">
+            <article class="install-step">
+              <div><p>Open <mark>System Settings</mark> <em>→</em> <mark>General Configuration</mark> and set <strong>Disable Mobile Mode?</strong> to <b>YES</b>.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+<section class="guide-section" id="forum-locations" hidden>
+  <header class="section-head">
+    <div class="section-title">
+      <h2>Forum Locations</h2>
+    </div>
+  </header>
+
+  <div class="section-body">
+    <p class="section-intro">
+      The forum locations is an alternative forum row design that allows you to display a different image for each forum.
+    </p>
+
+    <h3>Choosing which categories use Locations</h3>
+
+    <p>
+      In your Style Sheets, search for <mark>FORUM ROW — LOCATION</mark>. Under
+      <strong>Forum visibility</strong>, you'll find:
+    </p>
+
+    <div class="code-block">
+      <div class="code-head">
+        <span>Style Sheets</span>
+        <button class="copy-button" type="button" data-copy="code-location-categories">Copy</button>
+      </div>
+      <pre><code id="code-location-categories">:is(#cat-5)</code></pre>
+    </div>
+
+    <p>
+      Replace <mark>5</mark> with the ID of the category you want to use for the Locations forum.
+      You can use more than one, if you want.
+    </p>
+
+    <p>
+      Only the selected categories will display the Locations layout.
+      Other categories will continue using the General forum row design.
+    </p>
+
+    <h3>Adding and changing location images</h3>
+
+    <p>
+      At the beginning of your Style Sheets, find
+      <mark>/* Forum location images. */</mark>.
+    </p>
+
+    <p>Each image is assigned to a forum using its forum ID:</p>
+
+    <div class="code-block">
+      <div class="code-head">
+        <span>forum location image</span>
+        <button class="copy-button" type="button" data-copy="code-location-image">Copy</button>
+      </div>
+      <pre><code id="code-location-image">--location-image-f26: url("IMAGE_URL");</code></pre>
+    </div>
+
+    <p>
+      Here, <mark>f26</mark> means the image belongs to the forum with ID
+      <mark>26</mark>.
+    </p>
+
+    <p>To customize your images:</p>
+
+    <ol>
+      <li>
+        Find the ID of the forum you want to customize. You can check its URL,
+        such as <mark>index.php?showforum=26</mark>.
+      </li>
+      <li>Replace the image URL in the corresponding CSS variable.</li>
+      <li>To add another forum, create a new variable following the same pattern.</li>
+    </ol>
+
+    <p>For example:</p>
+
+    <div class="code-block">
+      <div class="code-head">
+        <span>forum location images · example</span>
+        <button class="copy-button" type="button" data-copy="code-location-images-example">Copy</button>
+      </div>
+      <pre><code id="code-location-images-example">--location-image-f10: url("IMAGE_URL");
+--location-image-f15: url("IMAGE_URL");
+--location-image-f26: url("IMAGE_URL");</code></pre>
+    </div>
+
+    <p>You can use static images or animated GIFs.</p>
+
+    <p>
+      <strong>Default image:</strong>
+      The variable <mark>--location-image-default</mark> controls the background
+      displayed when a forum doesn't have a custom image assigned.
+    </p>
+
+    <h3>Optional: one forum per row</h3>
+
+    <p>
+      To use the general forum layout with one forum per row while keeping
+      Locations at two per row, add this to your Style Sheets:
+    </p>
+
+    <div class="code-block">
+      <div class="code-head">
+        <span>Style Sheets · one per row</span>
+        <button class="copy-button" type="button" data-copy="code-general-one-column">Copy</button>
+      </div>
+      <pre><code id="code-general-one-column">/* GENERAL FORUMS — ONE PER ROW */
+.forum-category > .category-forums > .forum-row > .forum--general {
+  grid-column: 1 / -1 !important;
+}</code></pre>
+    </div>
+
+    <p>
+      If you want both General and Locations to display one forum per row,
+      look for:
+    </p>
+
+    <div class="code-block">
+      <div class="code-head">
+        <span>Style Sheets</span>
+        <button class="copy-button" type="button" data-copy="code-forum-two-columns">Copy</button>
+      </div>
+      <pre><code id="code-forum-two-columns">.forum-category > .category-forums {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: clamp(24px, 3vw, 38px) !important;
+  align-items: stretch;
+}</code></pre>
+    </div>
+
+    <p>Then replace:</p>
+
+    <div class="code-block">
+      <div class="code-head">
+        <span>Style Sheets</span>
+        <button class="copy-button" type="button" data-copy="code-forum-grid-two">Copy</button>
+      </div>
+      <pre><code id="code-forum-grid-two">grid-template-columns: repeat(2, minmax(0, 1fr)) !important;</code></pre>
+    </div>
+
+    <p>with:</p>
+
+    <div class="code-block">
+      <div class="code-head">
+        <span>Style Sheets</span>
+        <button class="copy-button" type="button" data-copy="code-forum-grid-one">Copy</button>
+      </div>
+      <pre><code id="code-forum-grid-one">grid-template-columns: minmax(0, 1fr) !important;</code></pre>
+    </div>
+  </div>
+</section>
+
+      <section class="guide-section" id="customize" hidden>
+        <header class="section-head">
+          <div class="section-title"><h2>Customize the skin</h2></div>
+        </header>
+        <div class="section-body">
+          <h3>Browser icon</h3>
+          <p>In the Board Wrappers, find <mark>link rel="icon"</mark> and replace its URL with your forum favicon.</p>
+          <h3>Topbar menu</h3>
+          <p>In Manage Board Wrappers, search for:</p>
+          <div class="code-block">
+            <div class="code-head"><span>Manage Board Wrappers</span><button class="copy-button" type="button" data-copy="code-page-navigation">Copy</button></div>
+            <pre><code id="code-page-navigation">&lt;nav class="page-navigation"&gt;
+  &lt;a class="current" href="index.php"&gt;Index&lt;/a&gt;
+  &lt;a href="index.php?act=Pages&amp;amp;pid=2"&gt;Guidebook&lt;/a&gt;
+  &lt;a href="index.php?act=Help"&gt;Guide&lt;/a&gt;
+  &lt;a href="index.php?act=calendar"&gt;Calendar&lt;/a&gt;
+  &lt;a href="index.php?act=Members"&gt;Members&lt;/a&gt;
+  &lt;a href="index.php?act=Search"&gt;Search&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+          <ul>
+            <li><strong>Review every link</strong><p>Check Index, Guidebook, Guide, Calendar, Members and Search. Remove the full anchor when a link is not needed.</p></li>
+            <li><strong>Use the correct pid</strong><p>The default link uses <mark>index.php?act=Pages&amp;pid=1</mark>. Replace <mark>1</mark> with your saved webpage ID.</p></li>
+          </ul>
+          <h3>Update the group colors</h3>
+          <p>In the Style Sheet, find <mark>GROUP COLORS</mark>. Make sure each <mark>.g-ID</mark> selector matches the ID of the group you want to use.</p>
+          <div class="code-block">
+            <div class="code-head"><span>style sheet · group colors</span><button class="copy-button" type="button" data-copy="code-group-colors">Copy</button></div>
+            <pre><code id="code-group-colors">.g-ID { --accent-group: #e83f6f; }</code></pre>
+          </div>
+          <h3>Change the header image</h3>
+          <p>In the Style Sheet, find <mark>Main header</mark> and replace the image URL.</p>
+          <div class="code-block">
+            <div class="code-head"><span>style sheet · main header</span><button class="copy-button" type="button" data-copy="code-hero-image">Copy</button></div>
+            <pre><code id="code-hero-image">/* Main header. */
+--hero-image: url("YOUR-IMAGE-URL");</code></pre>
+          </div>
+          <h3>Update the staff</h3>
+          <p>Find <mark>Staff</mark> and replace each avatar, name and profile link.</p>
+          <div class="code-block">
+            <div class="code-head"><span>style sheet · staff</span><button class="copy-button" type="button" data-copy="code-staff">Copy</button></div>
+            <pre><code id="code-staff">--staff-avatar-01: url("YOUR-IMAGE-URL");
+--staff-name-01: "staff name";
+--staff-link-01: "index.php?showuser=ID";</code></pre>
+          </div>
+          <h3>Font sizes</h3>
+          <p>If you want to change the font sizes, keep in mind that values set in <mark>px</mark> or other units will not change when visitors use the buttons to increase or decrease the text size. For text that should scale with these controls, use <mark>rem</mark> instead.</p>
+          <p>If you are not familiar with this unit, you can use this free and practical <a href="https://nekocalc.com/px-to-rem-converter" target="_blank" rel="noopener noreferrer"><strong>PX to REM converter</strong></a>.</p>
+        </div>
+      </section>
+
+      <section class="guide-section" id="guidebook" hidden>
+        <header class="section-head">
+          <div class="section-title"><h2>Install the Guidebook</h2></div>
+        </header>
+        <div class="section-body">
+          <p class="section-intro">The Guidebook is supplied as a TXT file and must be installed as a Jcink webpage.</p>
+          <div class="install-steps">
+            <article class="install-step"><div><h3>Enable Jcink webpages</h3><p>In Webpage Maker, open Extra Settings and turn webpages on.</p></div></article>
+            <article class="install-step"><div><h3>Create a new webpage</h3><p>Choose Create New Webpage, disable Board Wrapper key use, paste the complete Guidebook code and save.</p></div></article>
+          </div>
+          <div class="code-block">
+            <div class="code-head"><span>webpage maker settings</span><button class="copy-button" type="button" data-copy="code-webpage-settings">Copy</button></div>
+            <pre><code id="code-webpage-settings">Turn webpages online? = YES
+Enable Include Keys for Board Wrappers? = NO</code></pre>
+          </div>
+          <h3>Connect the faceclaim directory</h3>
+          <p>Before using the directory, confirm the Member List's <mark>data-faceclaim</mark>, the faceclaim field, the reservation group and any ignored groups.</p>
+          <div class="code-block">
+            <div class="code-head"><span>guidebook · faceclaims</span><button class="copy-button" type="button" data-copy="code-guidebook-claims">Copy</button></div>
+            <pre><code id="code-guidebook-claims">reservedGroup: '7',
+ignoredGroups: [],
+memberSelector: '.member-card[data-faceclaim]'</code></pre>
+          </div>
+            <p>Replace <mark>7</mark> with the numeric ID of your reservation group.</p>
+          <h3>Build Guidebook pages</h3>
+          <p class="section-intro">Each Guidebook page is a panel. Its group, first heading and position control how it appears in the automatic menu.</p>
+<div class="code-block">
+  <div class="code-head">
+    <span>guidebook · page panel</span>
+    <button class="copy-button" type="button" data-copy="code-guidebook-panel">Copy</button>
+  </div>
+
+  <pre><code id="code-guidebook-panel">&lt;section class="guidebook__page" data-group="Begin here"&gt;
+  &lt;h4 data-guide-title&gt;timeline&lt;/h4&gt;
+  &lt;p&gt;Write your content here.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</div>
+          <div class="config-list">
+            <article class="config-item"><strong>Create menu sections</strong><p>Panels with the same <mark>data-group</mark> value appear together.</p></article>
+            <article class="config-item"><strong>Name the page</strong><p>The panel's first heading becomes its label in the menu.</p></article>
+            <article class="config-item config-item--wide"><strong>Reorder pages</strong><p>Move the complete panel in the HTML to change its position.</p></article>
+          </div>
+          <p>To add a page, duplicate a complete panel and edit its group, title and content. Change <mark>data-group</mark> to move it to another menu section.</p>
+        </div>
+      </section>
+
+      <section class="guide-section" id="credits" hidden>
+        <header class="section-head">
+          <div class="section-title"><h2>Credits</h2></div>
+        </header>
+        <div class="section-body">
+          <p class="section-intro">Keep the visible credits included with the skin. Do not remove or obscure them.</p>
+          <div class="card-grid">
+            <article class="info-card"><h3>Skin</h3><p>Design and development by Kira Codes.</p></article>
+            <article class="info-card"><h3>Thread Tracker</h3><p>Main-profile thread tracker by FizzyElf.</p></article>
+            <article class="info-card"><h3>Fonts</h3><p>Provided through Google Fonts.</p></article>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <div class="copy-status" id="copy-status" role="status" aria-live="polite">Code copied.</div>
+  <script>
+    const guideSections = Array.from(document.querySelectorAll('.guide-section'));
+    const guideLinks = Array.from(document.querySelectorAll('.quick-nav a[href^="#"]'));
+    const quickNavInner = document.querySelector('.quick-nav__inner');
+
+    function showGuideSection(sectionId, shouldScroll = false) {
+      const target = guideSections.find((section) => section.id === sectionId) || guideSections[0];
+      guideSections.forEach((section) => { section.hidden = section !== target; });
+      const activeLink = guideLinks.find((link) => link.hash === `#${target.id}`);
+      guideLinks.forEach((link) => {
+        if (link === activeLink) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      if (activeLink && quickNavInner) quickNavInner.scrollLeft = Math.max(0, activeLink.offsetLeft - ((quickNavInner.clientWidth - activeLink.offsetWidth) / 2));
+      if (shouldScroll) target.scrollIntoView({ block: 'start' });
+    }
+
+    guideLinks.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        history.pushState(null, '', link.hash);
+        showGuideSection(link.hash.slice(1), true);
+      });
+    });
+
+    window.addEventListener('popstate', () => showGuideSection(location.hash.slice(1) || 'start', true));
+    showGuideSection(location.hash.slice(1) || 'start', Boolean(location.hash));
+
+    const copyStatus = document.querySelector('#copy-status');
+    let copyStatusTimer;
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      document.execCommand('copy');
+      helper.remove();
+    }
+
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const code = document.getElementById(button.dataset.copy);
+        if (!code) return;
+        try {
+          await copyText(code.textContent.trim());
+          const originalLabel = button.textContent;
+          button.textContent = 'Copied!';
+          button.classList.add('is-copied');
+          copyStatus.textContent = 'Code copied.';
+          copyStatus.classList.add('is-visible');
+          clearTimeout(copyStatusTimer);
+          copyStatusTimer = setTimeout(() => copyStatus.classList.remove('is-visible'), 1800);
+          setTimeout(() => {
+            button.textContent = originalLabel;
+            button.classList.remove('is-copied');
+          }, 1800);
+        } catch {
+          copyStatus.textContent = 'Copy failed. Select the code manually.';
+          copyStatus.classList.add('is-visible');
+          clearTimeout(copyStatusTimer);
+          copyStatusTimer = setTimeout(() => copyStatus.classList.remove('is-visible'), 2500);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
